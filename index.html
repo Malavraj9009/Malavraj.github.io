@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Malavraj Chudasma – Lead Data Engineer</title>
-<meta name="claude:search" content="Portfolio website of a lead data engineer who builds data platforms for wind energy and power markets. It shows selected projects with results, a section on security practices from code to pipeline and the EU Cyber Resilience Act, a career journey drawn as a signal and contact links. Also described as a personal portfolio or developer CV site.">
 <meta name="description" content="Portfolio of Malavraj Chudasma, Lead Data Engineer: wind and energy data platforms, secure pipelines, remote work with European teams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +118,15 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;
 .jcols small{display:block;margin-top:.6rem;font-size:.85rem;color:var(--muted)}
 @media (max-width:800px){.jcols{grid-template-columns:1fr}}
 .sub{margin-top:2.6rem;font-size:1.15rem}
+.zones{margin-top:1.4rem;gap:.5rem}
+.zone{padding:.8rem 1rem;border-width:1.5px}
+.zone h3{font-size:1rem}
+.zd{margin:.3rem 0 0;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.conduit{min-width:4rem}
+.stages{margin-top:1.4rem;gap:1rem}
+.stages h3{font-size:.98rem}
+.stages p{font-size:.88rem;line-height:1.45}
+.cra{margin-top:1.4rem;padding:.9rem 1.2rem;max-width:none}
 @media (max-width:900px){.stages{grid-template-columns:1fr 1fr}.zones{grid-template-columns:1fr}.conduit{flex-direction:row;min-width:0;padding:.2rem 0}.conduit i{transform:rotate(90deg);width:2rem;margin:.9rem 0}}
 @media (max-width:640px){.edge,.viz{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow>div:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-.62rem;transform:translateX(-50%) rotate(135deg)}.effort{grid-template-columns:1fr}}
 @media (max-width:640px){.item,dl{grid-template-columns:1fr;gap:.6rem}.stages{grid-template-columns:1fr}.hero{padding-top:2.5rem}}
@@ -136,7 +144,7 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;
 <div class="wrap">
   <div class="hero">
     <h1>I build data platforms that keep wind and power systems observable.</h1>
-    <p class="lead">Lead Data Engineer with six years across wind asset data, Nordic power markets and banking. I work remotely with global cross-fuctional colleagues from India, Denmark, Italy, Poland, Spain, Japan, U.S.A and Canada, and I build security into the pipeline from the first commit.</p>
+    <p class="lead">Lead Data Engineer with six years across wind asset data, Nordic power markets and banking. I work remotely with colleagues from India, Europe and North America. I build security into the pipeline from the first commit.</p>
     <div class="actions"><a class="btn primary" href="#work">See my work</a><a class="btn" href="mailto:malav.chudasma9009@gmail.com">Email me</a></div>
     <figure>
       <svg viewBox="0 0 1000 150" role="img" aria-label="Illustrative turbine vibration signal with a sudden burst near the right">
@@ -155,14 +163,14 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;
 
   <section id="work">
     <h2>Impact on Business</h2>
-    <p class="intro">Results are the ones I can stand behind with impact on the business.</p>
+    <p class="intro">Results are the ones I can stand behind.</p>
     <div class="work">
       <article class="item">
-        <div class="metric"><strong>&lt;5 s</strong><span>to ingest and route 1.2M points in a proof of concept</span></div>
+        <div class="metric"><strong>&lt;5 s</strong><span>to ingest and route 1.2M telemetry data points (one hour from one controller) in a Docker POC</span></div>
         <div><h3>Central data platform for wind assets</h3>
-        <p>One multi-customer platform for turbine time series, SCADA and condition-monitoring data. I compared storage options for each data type and proved the approach in a Docker POC that loads binary controller files into InfluxDB. The production specification and ODCS data contracts are being written now.</p>
-        <ul class="tags"><li>InfluxDB</li><li>MariaDB</li><li>Python</li><li>Data Architecture</li><li>Data Engineering</li><li>MinIO</li><li>Docker</li><li>ODCS</li></ul>
-        <p class="note">Current work.</p></div>
+        <p>One multi-customer platform for turbine time series, SCADA and condition-monitoring data. I compared storage options for each data type and proved the approach in a Docker POC that loads binary controller files into InfluxDB. The production specification and ODCS data contracts are being written now. I am also designing its security model: a boundary zone between OT and IT, tenant isolation, and contracts validated at ingestion.</p>
+        <ul class="tags"><li>InfluxDB</li><li>MariaDB</li><li>MinIO</li><li>Data Architecture</li><li>Data Engineering</li><li>Docker</li><li>ODCS</li><li>OT/IT security</li></ul>
+        <p class="note">Aug 2026 to now: proof of concept complete, production specification in progress.</p></div>
       </article>
       <article class="item">
         <div class="metric"><strong>15+</strong><span>production pipelines running on a trading SaaS</span></div>
@@ -170,9 +178,9 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;
         <p>I owned the market data side: Kafka and NiFi pipelines that bring Nord Pool, Energinet and weather data into Druid. Data scientists built the DK2 and SE3 price-forecasting models on top, and a live application used by 15–20 stakeholders served the results. I also led an hourly Databricks pipeline that joins weather data with near-real-time Modbus telemetry to feed their ML load forecasting.</p>
         <div class="viz">
           <figure><svg id="c1" viewBox="0 0 420 170" role="img" aria-label="Illustrative hourly day-ahead price with a forecast line that follows it closely"></svg>
-          <figcaption><span class="k m"></span>Day-ahead price<span class="k a"></span>Forecast by data scientists. Illustrative data.</figcaption></figure>
+          <figcaption><span class="k m"></span>Day-ahead price, from my data feed<span class="k a"></span>Forecast by data scientists. Illustrative data.</figcaption></figure>
           <figure><svg id="c2" viewBox="0 0 420 170" role="img" aria-label="Illustrative near-real-time asset power with hourly forecast steps"></svg>
-          <figcaption><span class="k a"></span>Telemetry every few seconds<span class="k w"></span>Hourly forecast. Illustrative data.</figcaption></figure>
+          <figcaption><span class="k a"></span>Telemetry every few seconds<span class="k w"></span>Hourly forecast by data scientists. Illustrative data.</figcaption></figure>
         </div>
         <ul class="tags"><li>Kafka</li><li>NiFi</li><li>Druid</li><li>Databricks</li><li>PySpark</li><li>Modbus</li><li>Grafana</li></ul></div>
       </article>
@@ -203,36 +211,23 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;
   </section>
 
   <section id="security">
-    <h2>Security from the first commit to the running pipeline</h2>
-    <p class="intro">Operational-technology data is valuable, and its owners are right to be careful with it. I design the path from the plant floor to the platform so the IT side can use the data without the OT side having to trust it.</p>
+    <h2>Security by design, from code to the OT/IT boundary</h2>
+    <p class="intro">This is the security design I am doing for the KK platform. Data crosses from the plant floor to the platform through a boundary zone, following the zones-and-conduits model of IEC 62443, and each pipeline stage carries its own controls.</p>
     <div class="zones" role="group" aria-label="Data path from the OT zone through a boundary zone to the IT zone">
-      <div class="zone ot"><h3>OT zone</h3><p class="zt">Plant floor and turbines</p>
-        <ul><li>Turbine controllers and their binary files</li><li>SCADA and Modbus sources</li></ul>
-        <p class="zc">No inbound connections to controllers. Read-only access.</p></div>
+      <div class="zone ot"><h3>OT zone</h3><p class="zd">Controllers, SCADA, Modbus. Read-only, no inbound connections.</p></div>
       <div class="conduit"><span>pull only</span><i></i></div>
-      <div class="zone dmz"><h3>Boundary zone</h3><p class="zt">Gateway and broker</p>
-        <ul><li>Protocol break and allow-listed ports</li><li>Input checked against data contracts</li></ul>
-        <p class="zc">Neither side has to trust the other.</p></div>
+      <div class="zone dmz"><h3>Boundary</h3><p class="zd">Gateway, data contracts, allow-listed ports.</p></div>
       <div class="conduit"><span>outbound, TLS</span><i></i></div>
-      <div class="zone it"><h3>IT zone</h3><p class="zt">Data platform</p>
-        <ul><li>InfluxDB, MariaDB, MinIO</li><li>Tenant isolation and encryption at rest</li></ul>
-        <p class="zc">Audit logs, secrets in a vault, access reviews.</p></div>
+      <div class="zone it"><h3>IT zone</h3><p class="zd">InfluxDB, MariaDB, MinIO. Tenant isolation, encryption, audit logs.</p></div>
     </div>
-    <p class="note">Built on the zones and conduits model used in IEC 62443.</p>
-    <h3 class="sub">Controls at every stage of the pipeline</h3>
-    <p class="intro">Each stage has its own controls, and they are checked the same way tests are.</p>
     <ol class="stages">
-      <li><h3>Code</h3><p>No secrets in repositories, pre-commit secret scanning, dependency and licence checks, reviewed changes.</p></li>
-      <li><h3>Build</h3><p>Minimal container images with pinned versions, vulnerability scans, and a software bill of materials (SBOM) for each release.</p></li>
-      <li><h3>Pipeline</h3><p>Least-privilege service accounts, protected branches, and security checks that block a release instead of only reporting.</p></li>
-      <li><h3>Data</h3><p>Encryption in transit and at rest, tenant isolation, PII masking, and data contracts that validate input at ingestion.</p></li>
-      <li><h3>Run</h3><p>Audit logging, monitoring and alerting, access reviews, and a defined route for handling vulnerabilities and incidents.</p></li>
+      <li><h3>Code</h3><p>No secrets in repos, secret scanning, reviewed changes.</p></li>
+      <li><h3>Build</h3><p>Pinned minimal images, vulnerability scans, SBOM.</p></li>
+      <li><h3>Pipeline</h3><p>Least privilege, protected branches, blocking checks.</p></li>
+      <li><h3>Data</h3><p>Encryption, PII masking, contracts validated at ingestion.</p></li>
+      <li><h3>Run</h3><p>Audit logs, alerts, access reviews, incident path.</p></li>
     </ol>
-    
-    <div class="cra">
-      <h3>EU Cyber Resilience Act</h3>
-      <p>I know what the CRA asks of software and connected products sold in the EU: secure-by-default design, vulnerability handling and disclosure, SBOMs, security updates and incident reporting. I turn those requirements into engineering controls and the evidence that shows they work, which matters for energy products with digital components.</p>
-    </div>
+    <div class="cra"><p><b>EU Cyber Resilience Act.</b> I turn its requirements (secure by default, vulnerability handling, SBOMs, updates, incident reporting) into engineering controls and evidence.</p></div>
   </section>
 
   <section id="experience">
@@ -246,7 +241,7 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;
     <div class="jcols">
       <div><span>Nov 2020 to Jan 2023</span><h3>Tata Consultancy Services</h3><em>Data Engineer</em><p>Clean batch pipelines and data quality for a BFSI client. Cut manual reconciliation effort by about 95%. Onboarded and mentored junior engineers, lifting team productivity by 25%.</p><small>Airflow, Python, PostgreSQL, Superset</small></div>
       <div><span>Jan 2023 to Jul 2026</span><h3>Hitachi Energy</h3><em>Data Engineer</em><p>I owned the market data feeds into Druid while data scientists built the forecasts. Automated Azure Blob ingestion with Databricks (about 90% less operational effort) and designed a RAG architecture for an internal knowledge assistant. Mentored a junior engineer.</p><small>Kafka, NiFi, Druid, Databricks</small></div>
-      <div><span>Aug 2026 to now</span><h3>KK Group</h3><em>Lead Data Engineer (individual contributor)</em><p>Designing the central wind-asset data platform: time series, SCADA and a secure boundary between OT and IT.</p><small>InfluxDB, MariaDB, MinIO, ODCS</small></div>
+      <div><span>Aug 2026 to now</span><h3>KK Group</h3><em>Lead Data Engineer (individual contributor)</em><p>Designing the central wind-asset data platform: time series, SCADA, and the security design for the boundary between OT and IT.</p><small>InfluxDB, Data Architecture, MariaDB, Data Security, MinIO, ODCS</small></div>
     </div>
     <dl>
       <dt>Languages and pipelines</dt><dd>Python, SQL, PySpark, Kafka, NiFi, Airflow, ETL/ELT, Medallion architecture</dd>
@@ -256,15 +251,15 @@ footer{margin-top:4rem;border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;
   </section>
 
   <section id="contact" class="contact">
-    <h2>Get in touch</h2>
-    <p class="intro">Based in Bangalore, India, and used to working across European and North American time zones.</p>
+    <h2>Have a hard data problem in energy?</h2>
+    <p class="intro">If your data comes from turbines, SCADA or power markets and has to be both trustworthy and secure, send me a note.</p>
     <ul>
       <li><a href="mailto:malav.chudasma9009@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/malavraj-chudasma">LinkedIn</a></li>
       <li><a href="https://github.com/Malavraj9009">GitHub</a></li>
     </ul>
   </section>
-  <footer>© 2026 Malavraj Chudasma</footer>
+  <footer>© 2027 Malavraj Chudasma</footer>
 </div>
 </main>
 
